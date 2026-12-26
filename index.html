@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You! 🎂</title>
+<style>
+:root{--pink:#ff8fb1;--deep:#a64d79;--cream:#fff8f0;--lilac:#c9b6ff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:#65445a;background:radial-gradient(circle at 10% 10%,#ffe0eb 0 10%,transparent 30%),radial-gradient(circle at 90% 85%,#e7ddff 0 12%,transparent 32%),#fff8f5;overflow-x:hidden}
+main{width:min(92%,680px);margin:32px auto;padding:28px 20px 44px;text-align:center}
+.card{background:#ffffffd9;border:2px solid #fff;box-shadow:0 15px 45px #b9789826;border-radius:30px;padding:30px 22px;position:relative}
+.pill{display:inline-block;background:#ffe5ee;color:#b54f78;padding:8px 15px;border-radius:99px;font-size:13px;font-weight:800;letter-spacing:1px}
+h1{font-size:clamp(36px,9vw,60px);line-height:1.05;margin:18px 0 10px;color:#c75d88}
+.sub{font-size:16px;line-height:1.7;max-width:480px;margin:0 auto}
+.cake{font-size:86px;margin:22px 0 8px;filter:drop-shadow(0 7px 5px #d98aa333);animation:bob 2.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(2deg)}}
+button{border:0;border-radius:99px;padding:14px 22px;background:#ed80a5;color:white;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 7px 0 #c95e85;transition:.15s}
+button:active{transform:translateY(4px);box-shadow:0 3px 0 #c95e85}
+button.secondary{background:#c1a9f7;box-shadow:0 7px 0 #987bd4}
+.buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.hidden{display:none}
+.message{margin:24px auto 0;padding:22px;background:#fff1f6;border:2px dashed #f4a5c0;border-radius:22px;line-height:1.8;max-width:500px}
+.message h2{color:#bd5c86;margin:0 0 8px}
+.reasons{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:22px 0}
+.reason{background:#f7f1ff;border-radius:18px;padding:16px;font-size:14px;line-height:1.5}
+.reason b{display:block;font-size:23px;margin-bottom:5px}
+footer{font-size:12px;color:#a88b9b;margin-top:24px}
+.confetti{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards;z-index:5}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.2}}
+@media(max-width:420px){.reasons{grid-template-columns:1fr}.card{padding:26px 16px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="card">
+  <span class="pill">✨ A LITTLE SURPRISE FOR YOU ✨</span>
+  <div class="cake">🎂</div>
+  <h1>HAPPY<br>BIRTHDAY!</h1>
+  <p class="sub">Hari ini dunia punya alasan ekstra buat jadi lebih ceria, karena seseorang yang keren sedang bertambah usia! 💗</p>
+  <div class="buttons">
+   <button onclick="openGift()">Buka hadiahmu 🎁</button>
+   <button class="secondary" onclick="sprinkle()">Pencet buat kejutan ✨</button>
+  </div>
+  <section id="gift" class="hidden">
+   <div class="message">
+    <h2>Untuk manusia favorit hari ini! 💌</h2>
+    <p>Selamat ulang tahun, <b>Meruu</b>! 🥳</p>
+    <p>Semoga hal-hal baik selalu menemukan jalan ke hidupmu. Semoga hari-harimu dipenuhi tawa, cerita seru, orang-orang tulus, dan banyak alasan untuk bahagia.</p>
+    <p>Terima kasih sudah jadi teman yang menyenangkan. Jangan lupa menikmati hari spesialmu, yaa. You deserve lots of happiness! 🌷</p>
+    <p><b>— Dari temanmu yang diam-diam menyiapkan kejutan ini ♡</b></p>
+   </div>
+   <div class="reasons">
+    <div class="reason"><b>🌈</b>Semoga mimpimu satu per satu jadi nyata.</div>
+    <div class="reason"><b>🍰</b>Semoga selalu ada hal manis di setiap harimu.</div>
+    <div class="reason"><b>🧸</b>Semoga kamu dikelilingi orang yang menyayangimu.</div>
+    <div class="reason"><b>⭐</b>Semoga tahun ini jadi bab yang menyenangkan.</div>
+   </div>
+   <p style="font-size:25px">૮₍ ˶ᵔ ᵕ ᵔ˶ ₎ა</p>
+  </section>
+  <footer>made with ♡ just for you</footer>
+ </div>
+</main>
+<script>
+function openGift(){
+ const gift=document.getElementById('gift');
+ gift.classList.toggle('hidden');
+ if(!gift.classList.contains('hidden')){sprinkle();setTimeout(()=>gift.scrollIntoView({behavior:'smooth',block:'nearest'}),80)}
+}
+function sprinkle(){
+ const bits=['💗','✨','🎀','🌸','⭐','🩷'];
+ for(let i=0;i<32;i++){
+  const el=document.createElement('span');el.className='confetti';
+  el.textContent=bits[Math.floor(Math.random()*bits.length)];
+  el.style.left=Math.random()*100+'vw';el.style.animationDuration=(2+Math.random()*3)+'s';
+  el.style.fontSize=(14+Math.random()*16)+'px';document.body.appendChild(el);
+  setTimeout(()=>el.remove(),5200);
+ }
+}
+</script>
+</body>
+</html>
